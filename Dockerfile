@@ -11,4 +11,6 @@ COPY start.sh /opt/scanner/start.sh
 
 RUN chmod +x /opt/scanner/*.sh && mkdir -p /var/log/scanbd
 
+RUN echo "192.168.178.24" >> /etc/sane.d/net.conf
+
 CMD ["/opt/scanner/start.sh"]
