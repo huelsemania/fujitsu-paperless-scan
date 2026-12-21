@@ -1,5 +1,3 @@
-cd ~/fujitsu-paperless-scan
-cat > start.sh <<'EOF'
 #!/bin/bash
 DEV="net:192.168.178.24:fujitsu:fi-6130dj:816811"
 mkdir -p /var/log/scanbd
@@ -15,4 +13,3 @@ while true; do
   fi
   sleep 1
 done
-EOF
