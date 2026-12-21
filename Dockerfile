@@ -17,3 +17,8 @@ RUN apt-get update \
 RUN mkdir -p /var/run/scanbd /var/log/scanbd /opt/scanner
 
 WORKDIR /opt/scanner
+
+COPY config/scanner.d/fujitsu.conf /opt/scanner/fujitsu.conf
+COPY scan-button.sh /opt/scanner/scan-button.sh
+
+RUN chmod +x /opt/scanner/scan-button.sh
