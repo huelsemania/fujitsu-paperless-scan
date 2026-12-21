@@ -1,9 +1,7 @@
-
 #!/bin/bash
-set -eu
+set -u
 
 LOG="/var/log/scanbd/scan-button.log"
-mkdir -p /var/log/scanbd
 
 {
     echo "--------------------------------"
