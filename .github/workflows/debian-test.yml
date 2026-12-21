@@ -1,0 +1,27 @@
+
+name: Test Debian scanner packages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/debian-test.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install scanner packages
+        run: |
+          docker run --rm debian:trixie bash -c '
+            apt-get update
+            DEBIAN_FRONTEND=noninteractive apt-get install -y \
+              scanbd \
+              sane-utils \
+              saned
+            echo "=== Installed versions ==="
+            scanbd -V || true
+            scanimage --version
+            echo "=== Available scanbm ==="
+            command -v scanbm
+          '
