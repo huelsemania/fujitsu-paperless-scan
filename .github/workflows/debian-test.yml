@@ -1,5 +1,5 @@
 
-name: Test Debian scanner packages
+name: Inspect Debian scanbd configuration
 
 on:
   workflow_dispatch:
@@ -8,23 +8,26 @@ on:
       - ".github/workflows/debian-test.yml"
 
 jobs:
-  check:
+  inspect:
     runs-on: ubuntu-latest
     steps:
-      - name: Install scanner packages
+      - name: Inspect scanbd files
         run: |
           docker run --rm debian:trixie bash -c '
             set -e
-            apt-get update
-            DEBIAN_FRONTEND=noninteractive apt-get install -y \
-              scanbd \
-              sane-utils
-            echo "=== Installed versions ==="
-            scanimage --version
-            echo "=== scanbd ==="
-            command -v scanbd
-            echo "=== scanbm ==="
-            command -v scanbm
-            echo "=== Fujitsu configuration ==="
-            ls -l /etc/scanbd/scanner.d/fujitsu.conf
+            apt-get update -qq
+            apt-get install -y -qq scanbd sane-utils >/dev/null
+
+            echo "=== scanbd config ==="
+            sed -n "1,240p" /etc/scanbd/scanbd.conf
+
+            echo "=== Fujitsu config ==="
+            if [ -f /etc/scanbd/scanner.d/fujitsu.conf ]; then
+              sed -n "1,240p" /etc/scanbd/scanner.d/fujitsu.conf
+            else
+              echo "Fujitsu config not found at expected path"
+            fi
+
+            echo "=== Installed scanbd files ==="
+            dpkg -L scanbd | grep -E "scanbd.conf|scanner.d|scanbm|action|script"
           '
