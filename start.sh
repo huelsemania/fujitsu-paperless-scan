@@ -1,11 +1,18 @@
+cat > start.sh <<'EOF'
 #!/bin/bash
-set -eu
-
-mkdir -p /var/log/scanbd /var/run/scanbd
+DEV="net:192.168.178.24:fujitsu:fi-6130dj:816811"
+mkdir -p /var/log/scanbd
 touch /var/log/scanbd/scan-button.log
+tail -F /var/log/scanbd/scan-button.log &
 
-# scanbd im Vordergrund starten (-f), Debug-Ausgabe zur Fehlersuche
-scanbd -f -d2 -c /etc/scanbd/scanbd.conf &
+echo "$(date) Button-Watcher gestartet"
 
-# Log ins Docker-Log spiegeln
-exec tail -F /var/log/scanbd/scan-button.log
+while true; do
+  if scanimage -d "$DEV" -A 2>/dev/null | grep -- "--scan" | grep -q "\[yes\]"; then
+    /opt/scanner/scan-button.sh
+    sleep 3
+  fi
+  sleep 1
+done
+EOF
+chmod +x start.sh
