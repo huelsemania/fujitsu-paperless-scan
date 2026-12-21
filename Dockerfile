@@ -1,4 +1,3 @@
-cat > Dockerfile <<'EOF'
 FROM debian:trixie-slim
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
@@ -13,4 +12,3 @@ COPY start.sh /opt/scanner/start.sh
 RUN chmod +x /opt/scanner/*.sh && mkdir -p /var/log/scanbd
 
 CMD ["/opt/scanner/start.sh"]
-EOF
