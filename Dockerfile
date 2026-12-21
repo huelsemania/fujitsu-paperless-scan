@@ -1,24 +1,14 @@
+FROM debian:trixie-slim
 
-FROM debian:trixie
-
-ENV DEBIAN_FRONTEND=noninteractive
-
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends \
-       scanbd \
-       sane-utils \
-       ca-certificates \
-       openssh-client \
-       rsync \
-    && apt-get clean \
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    scanbd sane-utils libsane1 curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# Scanner-Konfiguration und scanbd-Aktionsskripte
-RUN mkdir -p /var/run/scanbd /var/log/scanbd /opt/scanner
-
-WORKDIR /opt/scanner
-
-COPY config/scanner.d/fujitsu.conf /opt/scanner/fujitsu.conf
+COPY config/scanbd.conf /etc/scanbd/scanbd.conf
+COPY config/scanner.d/fujitsu.conf /etc/scanbd/scanner.d/fujitsu.conf
 COPY scan-button.sh /opt/scanner/scan-button.sh
+COPY start.sh /opt/scanner/start.sh
 
-RUN chmod +x /opt/scanner/scan-button.sh
+RUN chmod +x /opt/scanner/*.sh && mkdir -p /var/log/scanbd
+
+CMD ["/opt/scanner/start.sh"]
