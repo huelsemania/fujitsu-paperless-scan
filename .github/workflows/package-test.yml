@@ -1,0 +1,29 @@
+
+name: Check scanner packages
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/package-test.yml"
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check scanbd package in Alpine
+        run: |
+          docker run --rm woahbase/alpine-saned:latest sh -c '
+            echo "Alpine version:"
+            cat /etc/alpine-release
+            echo
+            echo "Refreshing package index..."
+            apk update
+            echo
+            echo "Searching scanbd..."
+            apk search -x scanbd
+            echo
+            echo "Searching sane-backends..."
+            apk search -x sane-backends
+          '
