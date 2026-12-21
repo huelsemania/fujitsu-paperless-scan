@@ -14,14 +14,17 @@ jobs:
       - name: Install scanner packages
         run: |
           docker run --rm debian:trixie bash -c '
+            set -e
             apt-get update
             DEBIAN_FRONTEND=noninteractive apt-get install -y \
               scanbd \
-              sane-utils \
-              saned
+              sane-utils
             echo "=== Installed versions ==="
-            scanbd -V || true
             scanimage --version
-            echo "=== Available scanbm ==="
+            echo "=== scanbd ==="
+            command -v scanbd
+            echo "=== scanbm ==="
             command -v scanbm
+            echo "=== Fujitsu configuration ==="
+            ls -l /etc/scanbd/scanner.d/fujitsu.conf
           '
